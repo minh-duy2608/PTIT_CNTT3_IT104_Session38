@@ -20,13 +20,11 @@ const initialState: BookState = {
 
 const API_URL = "http://localhost:8080/books";
 
-// 🔹 Lấy danh sách
 export const fetchData = createAsyncThunk("books/fetch", async () => {
   const res = await axios.get<Book[]>(API_URL);
   return res.data;
 });
 
-// 🔹 Thêm sách
 export const addBook = createAsyncThunk(
   "books/add",
   async (book: Omit<Book, "id">) => {
@@ -35,7 +33,6 @@ export const addBook = createAsyncThunk(
   }
 );
 
-// 🔹 Sửa sách
 export const updateBook = createAsyncThunk(
   "books/update",
   async (book: Book) => {
@@ -44,7 +41,6 @@ export const updateBook = createAsyncThunk(
   }
 );
 
-// 🔹 Xóa sách
 export const deleteBook = createAsyncThunk(
   "books/delete",
   async (id: string) => {
@@ -72,19 +68,16 @@ export const bookSlice = createSlice({
         state.error = action.error.message || "Fetch failed";
       })
 
-      // Add
       .addCase(addBook.fulfilled, (state, action: PayloadAction<Book>) => {
         state.books.unshift(action.payload);
       })
 
-      // Update
       .addCase(updateBook.fulfilled, (state, action: PayloadAction<Book>) => {
         state.books = state.books.map((b) =>
           b.id === action.payload.id ? action.payload : b
         );
       })
 
-      // Delete
       .addCase(deleteBook.fulfilled, (state, action: PayloadAction<string>) => {
         state.books = state.books.filter((b) => b.id !== action.payload);
       });
