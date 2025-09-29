@@ -1,0 +1,39 @@
+{
+  "books": [
+    {
+      "id": "BK001",
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "year": 2008,
+      "category": "Novel"
+    },
+    {
+      "id": "BK002",
+      "title": "The Pragmatic Programmer",
+      "author": "Andrew Hunt, David Thomas",
+      "year": 1999,
+      "category": "Novel"
+    },
+    {
+      "id": "BK003",
+      "title": "Introduction to Algorithms",
+      "author": "Thomas H. Cormen",
+      "year": 2009,
+      "category": "Science"
+    },
+    {
+      "id": "BK004",
+      "title": "You Don't Know JS",
+      "author": "Kyle Simpson",
+      "year": 2015,
+      "category": "Science"
+    },
+    {
+      "id": "BK005",
+      "title": "Design Patterns",
+      "author": "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides",
+      "year": 1994,
+      "category": "History"
+    }
+  ]
+}
